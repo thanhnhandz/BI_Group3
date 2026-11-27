@@ -1,0 +1,42 @@
+# Project dbt: Stage -> DDS (doc mục 5, 6). Chạy bởi pipeline Mage.ai stage_to_dds.
+name: supermarket_dw
+version: '1.0'
+config-version: 2
+profile: supermarket
+
+model-paths: [models]
+seed-paths: [seeds]
+snapshot-paths: [snapshots]
+macro-paths: [macros]
+test-paths: [tests]
+target-path: target
+clean-targets: [target, dbt_packages, logs]
+
+# Ràng buộc PK / FK của Star Schema (macros/star_constraints.sql) – chạy tự động trong mỗi lần dbt build
+on-run-start:
+  - "{{ drop_fact_fks() }}"
+on-run-end:
+  - "{{ add_star_constraints() }}"
+
+vars:
+  etl_run_id: -1                    # Mage.ai truyền run_id thật: --vars '{etl_run_id: 15}'
+
+models:
+  supermarket_dw:
+    clean:                          # DF02 + bảng thuộc tính hiện tại – nằm ở CSDL Stage
+      +database: Supermarket_Stage
+      +schema: dbo
+      +materialized: table
+    dds:                            # DF03 – DF13 – Star Schema
+      +database: Supermarket_DDS
+      +schema: dbo
+
+seeds:
+  supermarket_dw:
+    +database: Supermarket_DDS
+    +schema: dbo
+
+snapshots:
+  supermarket_dw:
+    +target_database: Supermarket_DDS
+    +target_schema: snap

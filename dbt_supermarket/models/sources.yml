@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: stage
+    description: Vùng Stage – dữ liệu nguồn giữ nguyên, nạp bởi pipeline source_to_stage (DF01)
+    database: Supermarket_Stage
+    schema: dbo
+    tables:
+      - name: stg_sales
+        description: >
+          78 cột nguồn + 3 cột kiểm toán. Không đặt test ở đây: dữ liệu xấu được data firewall
+          (sales_flagged) loại vào stg_reject thay vì làm dừng pipeline.

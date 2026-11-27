@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: DF03 – 731 ngày + Unknown (-1); ngày lễ theo lịch Mỹ.
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: dim_time
+    description: DF04 – 24 giờ + Unknown.
+    columns:
+      - name: time_key
+        tests: [unique, not_null]
+  - name: dim_customer
+    description: DF05 – SCD2 (phân khúc, hội viên) + SCD1.
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+  - name: dim_store
+    description: DF06 – SCD1.
+    columns:
+      - name: store_key
+        tests: [unique, not_null]
+      - name: store_id
+        tests: [unique, not_null]
+  - name: dim_product
+    description: DF07 – SCD2 (giá, chiết khấu, trạng thái) + SCD1.
+    columns:
+      - name: product_key
+        tests: [unique, not_null]
+  - name: dim_channel
+    description: DF08
+    columns:
+      - name: channel_key
+        tests: [unique, not_null]
+      - name: sales_channel
+        tests: [unique]
+  - name: dim_payment
+    description: DF09
+    columns:
+      - name: payment_key
+        tests: [unique, not_null]
+  - name: dim_promotion
+    description: DF10
+    columns:
+      - name: promotion_key
+        tests: [unique, not_null]
+  - name: dim_marketing
+    description: DF11
+    columns:
+      - name: marketing_key
+        tests: [unique, not_null]
+  - name: dim_shopping_mission
+    description: DF12
+    columns:
+      - name: mission_key
+        tests: [unique, not_null]
+      - name: shopping_mission
+        tests: [unique]
+
+  - name: fact_sales
+    description: DF13 – 1 dòng = 1 giao dịch; insert-only.
+    columns:
+      - name: sales_key
+        tests: [unique, not_null]
+      - name: transaction_id
+        tests: [unique, not_null]
+      # Toàn vẹn tham chiếu (doc mục 5.10): mọi khóa ngoại phải có trong bảng chiều
+      - name: date_key
+        tests: [{relationships: {to: ref('dim_date'), field: date_key}}]
+      - name: time_key
+        tests: [{relationships: {to: ref('dim_time'), field: time_key}}]
+      - name: customer_key
+        tests: [{relationships: {to: ref('dim_customer'), field: customer_key}}]
+      - name: store_key
+        tests: [{relationships: {to: ref('dim_store'), field: store_key}}]
+      - name: product_key
+        tests: [{relationships: {to: ref('dim_product'), field: product_key}}]
+      - name: channel_key
+        tests: [{relationships: {to: ref('dim_channel'), field: channel_key}}]
+      - name: payment_key
+        tests: [{relationships: {to: ref('dim_payment'), field: payment_key}}]
+      - name: promotion_key
+        tests: [{relationships: {to: ref('dim_promotion'), field: promotion_key}}]
+      - name: marketing_key
+        tests: [{relationships: {to: ref('dim_marketing'), field: marketing_key}}]
+      - name: mission_key
+        tests: [{relationships: {to: ref('dim_shopping_mission'), field: mission_key}}]

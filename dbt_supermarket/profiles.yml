@@ -1,0 +1,28 @@
+# Thông tin kết nối đọc từ biến môi trường (file .env). Không ghi mật khẩu vào đây.
+supermarket:
+  target: docker
+  outputs:
+    docker:                         # chạy trong container Mage.ai (mặc định)
+      type: sqlserver
+      driver: "ODBC Driver 18 for SQL Server"
+      server: "{{ env_var('SQL_HOST_DOCKER') }}"
+      port: "{{ env_var('SQL_PORT') | int }}"
+      database: Supermarket_DDS
+      schema: dbo
+      user: "{{ env_var('SQL_USER') }}"
+      password: "{{ env_var('SQL_PASSWORD') }}"
+      encrypt: true
+      trust_cert: true
+      threads: 2                    # SQL Server Express giới hạn ~1,4 GB RAM: 4 luồng song song dễ hết bộ nhớ (lỗi 8645)
+    local:                          # chạy trên Windows bằng .venv-dbt (phát triển, kiểm tra)
+      type: sqlserver
+      driver: "ODBC Driver 17 for SQL Server"
+      server: "{{ env_var('SQL_HOST') }}"
+      port: "{{ env_var('SQL_PORT') | int }}"
+      database: Supermarket_DDS
+      schema: dbo
+      user: "{{ env_var('SQL_USER') }}"
+      password: "{{ env_var('SQL_PASSWORD') }}"
+      encrypt: true
+      trust_cert: true
+      threads: 2                    # SQL Server Express giới hạn ~1,4 GB RAM: 4 luồng song song dễ hết bộ nhớ (lỗi 8645)

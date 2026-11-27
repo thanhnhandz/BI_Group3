@@ -1,0 +1,105 @@
+# Retail BI – Mini project Nhóm 3 (CSC12107)
+
+Hệ thống BI cho chuỗi bán lẻ, dữ liệu Kaggle
+[Supermarket](https://www.kaggle.com/datasets/datascikhan/supermarket) (`supermarket_large_dataset.csv`, 120.000 dòng × 323 cột).
+Thiết kế chi tiết: `Data Modeling Doc.docx` (mục 5: mô hình đa chiều, mục 6: quy trình nạp DDS và metadata).
+
+Kiến trúc Single DDS (doc mục 4.2):
+
+```
+CSV ──Mage.ai──▶ Supermarket_Stage.stg_sales ──dbt──▶ Supermarket_DDS (Star Schema) ──▶ Power BI
+   package 1: source_to_stage            package 2: stage_to_dds
+                     └────── ghi metadata ETL & kiểm toán vào Supermarket_DDS.meta ──────┘
+```
+
+| Giai đoạn | Nội dung | Trạng thái |
+|---|---|---|
+| 1 | Data Modeling + Source → Staging | ✅ |
+| 2 | Staging → DDS + metadata ETL & audit | ✅ |
+
+## Cấu trúc thư mục
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `sql/00_create_databases.sql` | Tạo 2 CSDL và login `etl_user` |
+| `sql/01_create_stage_tables.sql` | Tạo `stg_sales` (78 cột nguồn + 3 cột kiểm toán) |
+| `sql/02_kiem_tra_stage.sql` | Đối chiếu Stage với số liệu trong doc |
+| `sql/03_create_metadata_tables.sql` | Schema `meta`: package, data_flow, status, dq_rule, etl_run_log, event_type, event_log (doc mục 6) |
+| `sql/04_kiem_tra_dds.sql` | Đối soát DDS (doc 5.10) + câu hỏi kiểm toán (doc 6.6) |
+| `mage_supermarket/` | Project Mage.ai: pipeline `source_to_stage`, `stage_to_dds` |
+| `dbt_supermarket/` | Project dbt: làm sạch R01 – R13, 10 bảng chiều, FACT_SALES, snapshot SCD2, test |
+| `scripts/01_kiem_chung_doc.py` | Kiểm chứng 263 con số trong doc trực tiếp trên CSV |
+
+## Cài đặt (một lần)
+
+Cần: SQL Server (bật TCP 1433, chế độ đăng nhập Mixed), Docker Desktop, ODBC Driver 17.
+
+1. Tải `supermarket_large_dataset.csv` từ Kaggle, đặt vào thư mục gốc project.
+2. Mở `sql/00_create_databases.sql` trong SSMS, **đổi mật khẩu**, chạy (F5).
+3. Chép `.env.example` thành `.env`, điền `SQL_PASSWORD` giống mật khẩu ở bước 2.
+4. Chạy lần lượt trong SSMS: `sql/01_create_stage_tables.sql`, `sql/03_create_metadata_tables.sql`.
+5. Tạo container Mage.ai (chạy trong PowerShell tại thư mục project):
+
+```powershell
+docker run -d --name mage_supermarket -p 6789:6789 `
+  -v "${PWD}:/home/src" --env-file .env `
+  mageai/mageai:latest /app/run_app.sh mage start mage_supermarket
+
+# Image Mage.ai kèm dbt-fabric không tương thích dbt-sqlserver -> cài bản đúng (một lần sau khi tạo container)
+docker exec mage_supermarket pip install -r /home/src/mage_supermarket/requirements.txt
+```
+
+Các lần sau chỉ cần `docker start mage_supermarket`. Giao diện web: http://localhost:6789.
+
+## Chạy
+
+Chạy theo thứ tự (hoặc trên giao diện web: Pipelines → chọn pipeline → Run@once):
+
+```powershell
+# Giai đoạn 1: CSV -> Stage  (~30 giây)
+docker exec mage_supermarket bash -c "cd /home/src && mage run mage_supermarket source_to_stage"
+
+# Giai đoạn 2: Stage -> DDS  (~1,5 phút)
+docker exec mage_supermarket bash -c "cd /home/src && mage run mage_supermarket stage_to_dds"
+```
+
+Sau mỗi giai đoạn, mở file kiểm tra tương ứng trong SSMS và bấm F5: `sql/02_kiem_tra_stage.sql`,
+`sql/04_kiem_tra_dds.sql`. Mọi dòng phải là ✅.
+
+### Pipeline `source_to_stage` (package 1)
+
+| Block | Việc làm |
+|---|---|
+| `load_supermarket_csv` | Đọc CSV, kiểm tra đủ 78 cột, chỉ giữ 78 cột (R14), giữ nguyên giá trị nguồn |
+| `export_to_stage` | Ghi metadata → `TRUNCATE` → nạp toàn bộ vào `stg_sales` → đếm lại (DF01) |
+
+### Pipeline `stage_to_dds` (package 2)
+
+| Block | Việc làm | Metadata |
+|---|---|---|
+| `start_dds_run` | Mở lần chạy | `etl_run_log`, RUN_START |
+| `run_dbt_build` | `dbt build`: làm sạch → bảng chiều → Fact → test | FLOW_START / FLOW_END (DF02 – DF13), DQ_TEST |
+| `log_data_quality` | Đếm giao dịch bị loại / sửa theo từng quy tắc | DQ_REJECT, DQ_FIX |
+| `reconcile_dds` | DF14: 14 phép đối soát theo doc mục 5.10 | RECONCILE |
+| `end_dds_run` | Đóng lần chạy | `etl_run_log`, RUN_END |
+
+### Project dbt (`dbt_supermarket/`)
+
+| Thư mục | Nội dung | CSDL |
+|---|---|---|
+| `models/clean/` | `sales_flagged` (data firewall), `sales_clean`, `stg_reject`, `stg_fix_log`, `customer_current`, `product_current` | Supermarket_Stage |
+| `snapshots/` | `snap_customer`, `snap_product` (SCD loại 2) | Supermarket_DDS.snap |
+| `models/dds/` | `DIM_DATE`, `DIM_TIME`, `DIM_CUSTOMER`, `DIM_STORE`, `DIM_PRODUCT`, `DIM_CHANNEL`, `DIM_PAYMENT`, `DIM_PROMOTION`, `DIM_MARKETING`, `DIM_SHOPPING_MISSION`, `FACT_SALES` | Supermarket_DDS.dbo |
+| `seeds/` | `us_holidays` – ngày lễ Mỹ cho DIM_DATE | Supermarket_DDS.dbo |
+| `tests/` | Đối soát Fact ↔ sales_clean, một phiên bản hiện hành, DIM_DATE đủ ngày, cảnh báo khóa Unknown | – |
+
+Nguyên tắc chính:
+- Bảng chiều nạp kiểu UPSERT, khóa đại diện **giữ nguyên** qua các lần chạy; thành viên Unknown có khóa −1.
+- FACT_SALES **chỉ thêm** `transaction_id` chưa có → chạy lại không nhân đôi (có UNIQUE index).
+- Mọi dòng bị loại / sửa được ghi kèm `rule_id` (→ `meta.dq_rule`) và `etl_run_id` (→ `meta.etl_run_log`).
+
+## Kiểm chứng số liệu trong doc
+
+```powershell
+python scripts/01_kiem_chung_doc.py     # cần pandas; kết quả ghi vào ket_qua_kiem_chung.md
+```

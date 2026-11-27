@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: sales_flagged
+    description: DF02 – data firewall, gắn quy tắc loại R01 – R04, R06 và giá trị sửa theo R05.
+  - name: sales_clean
+    description: DF02 – dữ liệu hợp lệ sau R05, R07 – R13; nguồn chung cho DDS.
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: is_completed
+        tests:
+          - accepted_values: {values: [0, 1], quote: false}
+  - name: stg_reject
+    description: Nhật ký dòng bị loại (rule_id → meta.dq_rule), ghi nối thêm mỗi lần chạy.
+  - name: stg_fix_log
+    description: Nhật ký giá trị được sửa (R05, R08, R09, R10), ghi nối thêm mỗi lần chạy.
+  - name: customer_current
+    description: Thuộc tính hiện tại của khách – nguồn snapshot SCD2.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+  - name: product_current
+    description: Thuộc tính hiện tại của sản phẩm – nguồn snapshot SCD2.
+    columns:
+      - name: product_id
+        tests: [unique, not_null]

@@ -1,0 +1,22 @@
+# Bi mat
+.env
+
+# Moi truong Python
+.venv-dbt/
+__pycache__/
+
+# Du lieu lon (tai lai tu Kaggle)
+*.csv
+!dbt_supermarket/seeds/*.csv
+
+# Mage.ai: dữ liệu tạm giữa các block (sinh lại mỗi lần chạy)
+mage_data/
+.file_versions/
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# File tam cua Word
+~$*
