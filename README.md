@@ -26,6 +26,8 @@ CSV ──Mage.ai──▶ Supermarket_Stage.stg_sales ──dbt──▶ Superm
 | `sql/02_kiem_tra_stage.sql` | Đối chiếu Stage với số liệu trong doc |
 | `sql/03_create_metadata_tables.sql` | Schema `meta`: package, data_flow, status, dq_rule, etl_run_log, event_type, event_log (doc mục 6) |
 | `sql/04_kiem_tra_dds.sql` | Đối soát DDS (doc 5.10) + câu hỏi kiểm toán (doc 6.6) |
+| `sql/05_kiem_chung_nguon.sql` | Tính lại 51 con số khảo sát trong doc bằng SQL trên dữ liệu gốc (`stg_sales`) |
+| `sql/06_mo_phong_incremental.sql` | Mô phỏng ngày có dữ liệu mới: 5 giao dịch mới + 1 khách đổi phân khúc (SCD loại 2); có bước dọn dẹp |
 | `mage_supermarket/` | Project Mage.ai: pipeline `source_to_stage`, `stage_to_dds` |
 | `dbt_supermarket/` | Project dbt: làm sạch R01 – R13, 10 bảng chiều, FACT_SALES, snapshot SCD2, test |
 | `scripts/01_kiem_chung_doc.py` | Kiểm chứng 263 con số trong doc trực tiếp trên CSV |
@@ -64,7 +66,16 @@ docker exec mage_supermarket bash -c "cd /home/src && mage run mage_supermarket 
 ```
 
 Sau mỗi giai đoạn, mở file kiểm tra tương ứng trong SSMS và bấm F5: `sql/02_kiem_tra_stage.sql`,
-`sql/04_kiem_tra_dds.sql`. Mọi dòng phải là ✅.
+`sql/04_kiem_tra_dds.sql`, `sql/05_kiem_chung_nguon.sql`. Mọi dòng phải là ✅.
+
+### Mô phỏng nạp gia tăng (`sql/06_mo_phong_incremental.sql`)
+
+Tệp CSV là dữ liệu tĩnh nên chạy lại pipeline luôn "thêm 0 dòng". Để thấy kho xử lý dữ liệu mới:
+
+1. Đặt `@buoc = 1`, bấm F5: thêm 5 giao dịch mới (`SIM0000001` – `SIM0000005`, trạng thái Pending) và đổi phân khúc của 1 khách.
+2. Chạy pipeline `stage_to_dds`: Fact thêm đúng 5 dòng, khách có 2 phiên bản trong `DIM_CUSTOMER`, đối soát vẫn 14/14.
+3. Đặt `@buoc = 2`, bấm F5: xem kết quả.
+4. Đặt `@buoc = 3`, bấm F5: dọn dẹp, đưa Stage và kho về 120.000 dòng. Chạy lại `stage_to_dds` để kiểm tra (Fact thêm 0 dòng).
 
 ### Pipeline `source_to_stage` (package 1)
 
