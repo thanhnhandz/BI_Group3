@@ -1,0 +1,26 @@
+﻿BÀI TẬP TA2 – ETL BẰNG SSIS
+
+NỘI DUNG THƯ MỤC
+  Bao_cao_TA2_SSIS_ETL.docx / .pdf   Báo cáo
+  SSIS_Project\TA2.sln               Solution Visual Studio (mở file này)
+  SSIS_Project\TA2\Package.dtsx      Gói SSIS
+  SQL\ERP.sql                        Tạo CSDL nguồn RetailPlus_Legacy
+  SQL\RetailDDS.sql                  Tạo kho dữ liệu đích Retail_DDS
+  SQL\kiem_tra_ket_qua.sql           Các câu truy vấn kiểm tra (mục 6 báo cáo)
+  Data\POS.csv, Data\Online.xlsx     Hai nguồn dạng tệp
+
+CÁCH CHẠY
+  1. Trong SSMS chạy SQL\ERP.sql, sau đó chạy SQL\RetailDDS.sql.
+  2. Mở SSIS_Project\TA2.sln bằng Visual Studio (có cài SQL Server Integration Services Projects).
+  3. Sửa 4 Connection Manager cho đúng máy đang chạy:
+       CM_ERP    : Server name -> tên SQL Server của máy, database RetailPlus_Legacy
+       CM_DDS    : Server name -> tên SQL Server của máy, database Retail_DDS
+       CM_POS    : File name   -> đường dẫn tới Data\POS.csv
+       CM_Online : Excel file  -> đường dẫn tới Data\Online.xlsx
+     (Kết nối OLE DB dùng Microsoft OLE DB Driver for SQL Server, Windows Authentication,
+      Trust Server Certificate = True.)
+  4. Bấm F5 để chạy gói. Thứ tự task:
+       Reset Fact -> Load DimDate -> Load DimCustomer -> Load DimProduct
+       -> Load Fact ERP -> Load Fact Online -> Load Fact POS
+  5. Chạy SQL\kiem_tra_ket_qua.sql để xem kết quả.
+     Kết quả mong đợi: FactSales 29 dòng, ETL_RejectedRows 19 dòng, doanh thu thuần 7.920.000.

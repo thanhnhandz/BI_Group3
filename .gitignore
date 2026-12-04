@@ -7,7 +7,6 @@ __pycache__/
 
 # Du lieu lon (tai lai tu Kaggle)
 *.csv
-!dbt_supermarket/seeds/*.csv
 
 # Mage.ai: dữ liệu tạm giữa các block (sinh lại mỗi lần chạy)
 mage_data/
