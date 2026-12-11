@@ -1,0 +1,12 @@
+/// Tên SQL Server chứa Supermarket_DDS (đổi nếu máy dùng instance khác, ví dụ localhost\SQLEXPRESS)
+expression SqlServer = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 14b6b0a2-35f2-5e1d-a683-5808967d7d24
+
+	annotation PBI_ResultType = Text
+
+/// Kho dữ liệu đích (DDS)
+expression Database = "Supermarket_DDS" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ef3751a2-e930-5ddb-86d9-1a652bdd0146
+
+	annotation PBI_ResultType = Text
+

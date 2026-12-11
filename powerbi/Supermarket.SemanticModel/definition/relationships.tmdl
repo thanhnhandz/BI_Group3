@@ -1,0 +1,40 @@
+relationship d39946cf-9ca0-5a69-9365-a265c15356a4
+	fromColumn: FACT_SALES.date_key
+	toColumn: DIM_DATE.date_key
+
+relationship 9c32b6ae-cf7a-538e-9a77-286a3eb74110
+	fromColumn: FACT_SALES.time_key
+	toColumn: DIM_TIME.time_key
+
+relationship 40a672be-154d-5948-bdde-7587ec2ffd01
+	fromColumn: FACT_SALES.customer_key
+	toColumn: DIM_CUSTOMER.customer_key
+
+relationship 5840b8a0-f9f1-5927-9c47-3e1a8e74bb29
+	fromColumn: FACT_SALES.store_key
+	toColumn: DIM_STORE.store_key
+
+relationship e39292d4-e93f-5a07-bdbe-3804f94e8e14
+	fromColumn: FACT_SALES.product_key
+	toColumn: DIM_PRODUCT.product_key
+
+relationship 853fb3f6-89a7-5048-b7f6-d03650846192
+	fromColumn: FACT_SALES.channel_key
+	toColumn: DIM_CHANNEL.channel_key
+
+relationship 2c5fe50f-6c8d-5902-aaa6-c1472e517c14
+	fromColumn: FACT_SALES.payment_key
+	toColumn: DIM_PAYMENT.payment_key
+
+relationship 5e055eac-ea67-51bd-8e29-f67f7b6adb90
+	fromColumn: FACT_SALES.promotion_key
+	toColumn: DIM_PROMOTION.promotion_key
+
+relationship ec83e6a6-d463-5263-aced-cf270960b017
+	fromColumn: FACT_SALES.marketing_key
+	toColumn: DIM_MARKETING.marketing_key
+
+relationship e2cbd3f9-4dc3-5dd0-b67b-baaa57eef9fb
+	fromColumn: FACT_SALES.mission_key
+	toColumn: DIM_SHOPPING_MISSION.mission_key
+

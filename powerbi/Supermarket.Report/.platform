@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Supermarket"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "03da3a7e-2f25-4304-bd5d-cb5588ede02e"
+  }
+}

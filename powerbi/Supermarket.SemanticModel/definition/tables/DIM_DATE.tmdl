@@ -1,0 +1,231 @@
+/// DF03 – 731 ngày 2023 – 2024, ngày lễ theo lịch Mỹ. Bảng ngày của model (bỏ dòng Unknown -1).
+table DIM_DATE
+	lineageTag: 63256578-edda-5aeb-9a8e-5ac73022b516
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 74091cc1-c7be-5391-add9-012c804c9167
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: d14501f7-7e11-5aa1-a418-09bf8752f71a
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day of Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 82671d99-16eb-52cd-9cf2-06d007862568
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9bdfd858-f36d-5cdd-9501-c45f6d1526f5
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: bac6d17a-a112-5e7f-85b4-69cbc264d41e
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ISO Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: f6eebad9-2aaa-59b9-bab3-ae29fc3088e6
+		summarizeBy: none
+		sourceColumn: week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ISO Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 457f5b0c-e604-5c13-9a5b-c9aee66c35a8
+		summarizeBy: none
+		sourceColumn: iso_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 47597ddc-01d0-5c52-80ba-237f1f4b36c1
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 2bf1d0d0-84f9-5d14-901a-204bf5b7305f
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: cbc4d682-142f-5833-a92b-12a49426df8f
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: "Q"0
+		lineageTag: 7946e5fc-8b32-52bd-b6a8-afde7697e0ef
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ac1f54d-5eee-5e82-a26a-7960a979f6d9
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 689aa3b1-4104-55dc-81f7-7c8d84a8b084
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_holiday
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 08e38324-3661-5efe-9a21-f5df7d4dde87
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Holiday Name'
+		dataType: string
+		lineageTag: a0477815-2650-50c6-a12f-3822faafa1dd
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: e7485de8-2ce8-59d6-8142-60cebb168573
+		summarizeBy: none
+		sourceColumn: season
+		sortByColumn: season_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column season_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 31029c2c-b60f-5935-a029-52d4b5db18d9
+		summarizeBy: none
+		sourceColumn: season_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Type'
+		dataType: string
+		lineageTag: 4f4482e9-d08a-5717-8fcb-ae2885deb176
+		summarizeBy: none
+		sourceColumn: day_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Holiday Type'
+		dataType: string
+		lineageTag: b0951380-1c73-5032-9dd3-215be9c71aa6
+		summarizeBy: none
+		sourceColumn: holiday_type
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Calendar
+		lineageTag: 58f5de73-29b1-54e6-b6f5-a0df276a446e
+
+		level Year
+			lineageTag: a3b74289-d18c-54f9-b9ac-f817b64ce3a9
+			column: Year
+
+		level Quarter
+			lineageTag: 023910e0-3423-57bd-9533-c73768524a25
+			column: Quarter
+
+		level Month
+			lineageTag: 2859dedc-6b23-57a7-ace4-6548abaf905a
+			column: Month
+
+		level Date
+			lineageTag: 52a0b949-82ae-5b0a-86ff-706f4140aa90
+			column: Date
+
+	hierarchy 'ISO Calendar'
+		lineageTag: 1a2640a6-9a1f-5566-a090-fb92d7960792
+
+		level 'ISO Year'
+			lineageTag: 3995fdc6-42b3-5599-95d3-4f711e82ccd1
+			column: 'ISO Year'
+
+		level 'ISO Week'
+			lineageTag: dda9c8a5-5829-5d23-ae50-74fdf62812e3
+			column: 'ISO Week'
+
+		level Date
+			lineageTag: cb8f802e-842b-52a3-b08e-b1582eaaae83
+			column: Date
+
+	partition DIM_DATE = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, Database),
+				    T = Source{[Schema="dbo",Item="DIM_DATE"]}[Data],
+				    Base = Table.RemoveColumns(T, {"etl_run_id", "load_date", "prev_year_date_key"}, MissingField.Ignore),
+				    K = Table.SelectRows(Base, each [date_key] <> -1),
+				    D1 = Table.AddColumn(K, "day_type", each if [is_weekend] = 1 then "Cuối tuần" else "Ngày thường", type text),
+				    D2 = Table.AddColumn(D1, "holiday_type", each if [is_holiday] = 1 then "Ngày lễ" else "Ngày thường", type text),
+				    D3 = Table.AddColumn(D2, "season_order", each if [season] = "Spring" then 1 else if [season] = "Summer" then 2 else if [season] = "Autumn" then 3 else 4, Int64.Type)
+				in
+				    D3
+
+	annotation PBI_ResultType = Table
+

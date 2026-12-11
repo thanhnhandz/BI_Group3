@@ -1,0 +1,63 @@
+/// DF10 – loại khuyến mãi × dùng coupon (BR16).
+table DIM_PROMOTION
+	lineageTag: e54631a2-a0bf-5d90-8ca8-dc988c0f2ef9
+
+	column promotion_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 08936840-824a-523c-95c0-83b1221e8213
+		summarizeBy: none
+		sourceColumn: promotion_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_active
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb57823b-3537-5c49-ba3f-557bacede2bb
+		summarizeBy: none
+		sourceColumn: promotion_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Promotion Type'
+		dataType: string
+		lineageTag: 5982e8ed-f0ca-52cd-989e-e9d43beb2e07
+		summarizeBy: none
+		sourceColumn: promotion_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column coupon_used
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a83341f1-ef74-5970-a6c2-42d95ea9623d
+		summarizeBy: none
+		sourceColumn: coupon_used
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coupon
+		dataType: string
+		lineageTag: b3cca45e-cea1-527e-ae49-5d812fb3941b
+		summarizeBy: none
+		sourceColumn: coupon_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_PROMOTION = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, Database),
+				    T = Source{[Schema="dbo",Item="DIM_PROMOTION"]}[Data],
+				    Base = Table.RemoveColumns(T, {"etl_run_id", "updated_run_id", "load_date"}, MissingField.Ignore),
+				    C = Table.AddColumn(Base, "coupon_label", each if [coupon_used] = 1 then "Dùng coupon" else "Không dùng coupon", type text)
+				in
+				    C
+
+	annotation PBI_ResultType = Table
+

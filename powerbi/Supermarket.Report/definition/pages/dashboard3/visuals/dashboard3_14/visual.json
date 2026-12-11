@@ -1,0 +1,236 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "dashboard3_14",
+  "position": {
+    "x": 20,
+    "y": 234,
+    "z": 14000,
+    "height": 476,
+    "width": 480,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_STORE"
+                    }
+                  },
+                  "Property": "Store ID"
+                }
+              },
+              "queryRef": "DIM_STORE.Store ID",
+              "nativeQueryRef": "Store ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_DATE"
+                    }
+                  },
+                  "Property": "Year Month"
+                }
+              },
+              "queryRef": "DIM_DATE.Year Month",
+              "nativeQueryRef": "Year Month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Alert Level"
+                }
+              },
+              "queryRef": "_Measures.Alert Level",
+              "nativeQueryRef": "Alert Level"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Alert Net Sales"
+                }
+              },
+              "queryRef": "_Measures.Alert Net Sales",
+              "nativeQueryRef": "Alert Net Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Alert Store Avg"
+                }
+              },
+              "queryRef": "_Measures.Alert Store Avg",
+              "nativeQueryRef": "Alert Store Avg"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Alert Ratio %"
+                }
+              },
+              "queryRef": "_Measures.Alert Ratio %",
+              "nativeQueryRef": "Alert Ratio %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Alert Ratio %"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'O1 – Bảng cảnh báo cửa hàng – tháng'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e11866d3b99e4633f0e5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_STORE"
+              }
+            },
+            "Property": "Store ID"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "acf4f807dc315126fc8a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_DATE"
+              }
+            },
+            "Property": "Year Month"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ff0e14412b8b91e65270",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Alert Level"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0773305c28700032b981",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Alert Net Sales"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a2a9abe082e334525e77",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Alert Store Avg"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "df2ceaaf8626638d3a04",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Alert Ratio %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

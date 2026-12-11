@@ -1,0 +1,291 @@
+/// DF13 – 1 dòng = 1 giao dịch (BR04). Mọi trạng thái thanh toán; measure tự lọc Completed (BR01).
+table FACT_SALES
+	lineageTag: aa63f69d-7cea-5883-8c71-1c32a03a4005
+
+	column sales_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d8d71c99-6fe2-53c0-bd95-4791826c0c69
+		summarizeBy: none
+		sourceColumn: sales_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 84e8d18f-3fec-5176-94dc-298a6a7a785e
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b3e5ff86-d325-59bb-91bc-f09b68b5fc56
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fec08529-a844-539a-adcf-254dcbf61867
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 27c211c6-d29a-5b32-9541-78c6dbfa1469
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 252b9f13-8aa3-5f2b-91b0-639f575c992a
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9af0c897-5255-565b-8ae9-258e31e5b50d
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9fd16a3d-894c-57d1-b5b6-71a3c86b9328
+		summarizeBy: none
+		sourceColumn: payment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d81a7140-b26c-5575-a0ce-330ed88c93fb
+		summarizeBy: none
+		sourceColumn: promotion_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column marketing_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76ea22c4-6a4b-5db3-bd9a-7aaa110ee032
+		summarizeBy: none
+		sourceColumn: marketing_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column mission_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8fb3aeb1-570d-5447-bb09-f7cd68e93603
+		summarizeBy: none
+		sourceColumn: mission_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction ID'
+		dataType: string
+		lineageTag: 9df9a367-e258-510b-9f81-ef1786a0a1f2
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: c2c4be81-e92e-5d59-bbe7-4cfbfc0f9e34
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_sold
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 425767c1-c436-533b-a0ce-d8c7b8ae64c8
+		summarizeBy: none
+		sourceColumn: quantity_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales
+		dataType: double
+		isHidden
+		lineageTag: 08c0e2cd-701e-5041-8b83-ab2adec5f9f1
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		isHidden
+		lineageTag: 6731910d-cc4e-5f25-a2e8-02847bd80b02
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_sales
+		dataType: double
+		isHidden
+		lineageTag: 4584e4c8-5058-5357-ae0e-cd08459dc6fa
+		summarizeBy: sum
+		sourceColumn: net_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tax_amount
+		dataType: double
+		isHidden
+		lineageTag: 0bff770c-da67-5561-be52-02a40e4e5302
+		summarizeBy: sum
+		sourceColumn: tax_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_of_goods_sold
+		dataType: double
+		isHidden
+		lineageTag: a5f60ffa-a5a0-5cc2-803b-e94aef2ca834
+		summarizeBy: sum
+		sourceColumn: cost_of_goods_sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_profit
+		dataType: double
+		isHidden
+		lineageTag: fb99a577-232c-5b81-91b0-e4bb09a19f83
+		summarizeBy: sum
+		sourceColumn: gross_profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column return_quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c11bfe0-1fa7-582d-ae3a-654581a952ce
+		summarizeBy: none
+		sourceColumn: return_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column checkout_wait_minutes
+		dataType: double
+		isHidden
+		lineageTag: 1b7b7f35-7909-5ca7-a406-8eb8c698227e
+		summarizeBy: sum
+		sourceColumn: checkout_wait_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_completed
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a733516d-1aa4-562a-a141-26a744bafac0
+		summarizeBy: none
+		sourceColumn: is_completed
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_loss_making
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8210c43d-f049-5ca5-83d3-0e495140ded2
+		summarizeBy: none
+		sourceColumn: is_loss_making
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_flag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c3376e0-9f0e-5fc4-8439-c13bc6565ab4
+		summarizeBy: none
+		sourceColumn: return_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column complaint_flag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6eb415a1-3c1d-5394-be89-21bc543b4450
+		summarizeBy: none
+		sourceColumn: complaint_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Complaint Category'
+		dataType: string
+		lineageTag: 6d4fbe70-c86f-5344-ac6a-e5eddce321a5
+		summarizeBy: none
+		sourceColumn: complaint_category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FACT_SALES = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, Database),
+				    T = Source{[Schema="dbo",Item="FACT_SALES"]}[Data],
+				    Base = Table.RemoveColumns(T, {"etl_run_id", "load_date"}, MissingField.Ignore),
+				    C = Table.SelectColumns(Source{[Schema="dbo",Item="DIM_CUSTOMER"]}[Data], {"customer_key", "customer_id"}),
+				    J = Table.NestedJoin(Base, {"customer_key"}, C, {"customer_key"}, "cus", JoinKind.LeftOuter),
+				    X = Table.ExpandTableColumn(J, "cus", {"customer_id"})
+				in
+				    X
+
+	annotation PBI_ResultType = Table
+

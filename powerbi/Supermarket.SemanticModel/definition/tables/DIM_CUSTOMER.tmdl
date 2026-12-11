@@ -1,0 +1,200 @@
+/// DF05 – SCD2 (phân khúc, hội viên) + SCD1. Đếm khách dùng FACT_SALES[customer_id], không đếm khóa.
+table DIM_CUSTOMER
+	lineageTag: 6efd585d-e104-5b55-80ff-3bc0204cfce4
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a82d5bc4-779d-5b02-ad79-efa889a277d7
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 98fccfaf-02e2-5537-80b4-ad1a34536cb8
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d8e839a8-2f09-552c-8bdf-820484343e0f
+		summarizeBy: none
+		sourceColumn: effective_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Expiry Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 588923be-60ef-54d2-8876-23dfe59965db
+		summarizeBy: none
+		sourceColumn: expiry_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Is Current'
+		dataType: int64
+		formatString: 0
+		lineageTag: d898501d-2351-503d-810e-95e6a885bf9f
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Age'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dbb82d8-60d8-5698-b804-6e9c79a93e02
+		summarizeBy: none
+		sourceColumn: customer_age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: e5e9fb50-2018-5e60-afaf-1eef181bd08f
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: e2641e70-0afb-578e-92c7-57f90e641096
+		summarizeBy: none
+		sourceColumn: customer_gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Marital Status'
+		dataType: string
+		lineageTag: 4c3a2f7a-944b-5f77-8b1c-bbce6e37f1e6
+		summarizeBy: none
+		sourceColumn: customer_marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Education
+		dataType: string
+		lineageTag: 0e79df14-b59f-53aa-b158-932202615d81
+		summarizeBy: none
+		sourceColumn: customer_education
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		lineageTag: 26840251-ea98-520e-bda3-f140f400b752
+		summarizeBy: none
+		sourceColumn: customer_occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Household Size'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f181462-b50c-5a0e-842a-8654913c26fa
+		summarizeBy: none
+		sourceColumn: household_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Children'
+		dataType: int64
+		formatString: 0
+		lineageTag: f98965da-151c-58dd-98fb-56804d948908
+		summarizeBy: none
+		sourceColumn: number_of_children
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Area Type'
+		dataType: string
+		lineageTag: cd92f0f1-39ab-5620-a51c-8a6af05cf1c8
+		summarizeBy: none
+		sourceColumn: customer_area_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Region'
+		dataType: string
+		lineageTag: 2baf48fc-4393-58c3-ab44-1668ae5dcf67
+		summarizeBy: none
+		sourceColumn: customer_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Since Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 18177021-0caf-587b-adcc-ba178e528066
+		summarizeBy: none
+		sourceColumn: customer_since_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Segment'
+		dataType: string
+		lineageTag: b7a91600-cc38-538c-8e66-45ccdc4aeaed
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Membership Tier'
+		dataType: string
+		lineageTag: 3326ca63-c210-53e1-9d69-bc696e83e27e
+		summarizeBy: none
+		sourceColumn: membership_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Membership Status'
+		dataType: string
+		lineageTag: a6b6769f-837e-50b6-8057-30821b61a619
+		summarizeBy: none
+		sourceColumn: customer_membership_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column loyalty_program_member
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c492472-c087-5a26-8443-0d19093cf255
+		summarizeBy: none
+		sourceColumn: loyalty_program_member
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loyalty Member'
+		dataType: string
+		lineageTag: dd6f2ac6-d491-54a8-8ebc-ea28a13f166f
+		summarizeBy: none
+		sourceColumn: member_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CUSTOMER = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, Database),
+				    T = Source{[Schema="dbo",Item="DIM_CUSTOMER"]}[Data],
+				    Base = Table.RemoveColumns(T, {"etl_run_id", "updated_run_id", "load_date"}, MissingField.Ignore),
+				    L = Table.AddColumn(Base, "member_label", each if [loyalty_program_member] = 1 then "Hội viên" else if [loyalty_program_member] = 0 then "Không là hội viên" else "Unknown", type text)
+				in
+				    L
+
+	annotation PBI_ResultType = Table
+

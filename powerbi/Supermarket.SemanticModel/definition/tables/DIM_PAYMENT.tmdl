@@ -1,0 +1,52 @@
+/// DF09 – phương thức × trạng thái thanh toán.
+table DIM_PAYMENT
+	lineageTag: b1bef5c2-9393-596e-ae21-7f826512e057
+
+	column payment_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1838a53d-c0f0-5b98-9efb-8166c7c23f50
+		summarizeBy: none
+		sourceColumn: payment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: e8870676-1253-520b-8ca9-cbe401052aff
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Status'
+		dataType: string
+		lineageTag: 31fbf719-67ca-50a0-993d-fce95a75341b
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_completed
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ad68b98d-284e-5fe5-8857-76b7e41845ea
+		summarizeBy: none
+		sourceColumn: is_completed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_PAYMENT = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, Database),
+				    T = Source{[Schema="dbo",Item="DIM_PAYMENT"]}[Data],
+				    Base = Table.RemoveColumns(T, {"etl_run_id", "updated_run_id", "load_date"}, MissingField.Ignore)
+				in
+				    Base
+
+	annotation PBI_ResultType = Table
+

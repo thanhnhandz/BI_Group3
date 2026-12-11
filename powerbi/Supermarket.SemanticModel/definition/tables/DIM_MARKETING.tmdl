@@ -1,0 +1,42 @@
+/// DF11 – kênh marketing × phản hồi chiến dịch.
+table DIM_MARKETING
+	lineageTag: 262b7d95-cc86-5034-82a9-1b1d4ae48f69
+
+	column marketing_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5579852a-40f9-5e31-9a9d-7e69e4ee51b1
+		summarizeBy: none
+		sourceColumn: marketing_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Marketing Channel'
+		dataType: string
+		lineageTag: 31847be3-fdbc-54dc-ae4a-26ab7035dbf4
+		summarizeBy: none
+		sourceColumn: marketing_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Campaign Response'
+		dataType: string
+		lineageTag: fee8d423-b813-5cce-aeb3-6a66bcb89ff7
+		summarizeBy: none
+		sourceColumn: campaign_response
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_MARKETING = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, Database),
+				    T = Source{[Schema="dbo",Item="DIM_MARKETING"]}[Data],
+				    Base = Table.RemoveColumns(T, {"etl_run_id", "updated_run_id", "load_date"}, MissingField.Ignore)
+				in
+				    Base
+
+	annotation PBI_ResultType = Table
+

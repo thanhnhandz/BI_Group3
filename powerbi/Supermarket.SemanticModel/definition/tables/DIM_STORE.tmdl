@@ -1,0 +1,112 @@
+/// DF06 – SCD1, 200 cửa hàng + Unknown.
+table DIM_STORE
+	lineageTag: 3f01ecd8-ed5b-5224-a9b2-eb0caf35e075
+
+	column store_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8a3b4179-6fc1-5c1f-9fd6-fc2eabdaea64
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store ID'
+		dataType: string
+		lineageTag: b0bdb034-d556-52ee-addc-7b748eead788
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Region'
+		dataType: string
+		lineageTag: 6d607ce6-ec28-5d33-86f2-3fe928a6fac0
+		summarizeBy: none
+		sourceColumn: store_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store City'
+		dataType: string
+		lineageTag: 3fe36c8e-3349-5e5b-9932-b2e326c55cd9
+		summarizeBy: none
+		sourceColumn: store_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Area Type'
+		dataType: string
+		lineageTag: 387ec811-eba6-5961-85fa-963960df1d6a
+		summarizeBy: none
+		sourceColumn: store_area_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Type'
+		dataType: string
+		lineageTag: 381df5bd-3646-51bf-811c-58e23cdd660f
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Age (years)'
+		dataType: int64
+		formatString: 0
+		lineageTag: ed457266-6e63-54b7-9aa2-6f1b38252bee
+		summarizeBy: none
+		sourceColumn: store_age_years
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Checkout Counters'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a5b8ea8-0d3d-53cd-b3ff-fadd8253986c
+		summarizeBy: none
+		sourceColumn: number_of_checkout_counters
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Self Checkout Counters'
+		dataType: int64
+		formatString: 0
+		lineageTag: 75589bf0-d75f-5c41-9f78-70d8071d81fd
+		summarizeBy: none
+		sourceColumn: number_of_self_checkout_counters
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operational Status'
+		dataType: string
+		lineageTag: 43837b13-26ec-50e3-a420-38b7f1f8465b
+		summarizeBy: none
+		sourceColumn: store_operational_status
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Region - Store'
+		lineageTag: 3ca9410e-fe4c-5763-ab39-8f1c400e8035
+
+		level 'Store Region'
+			lineageTag: 5ad4aad1-a4db-5115-907b-a0dec6c65fd6
+			column: 'Store Region'
+
+		level 'Store ID'
+			lineageTag: f795c3db-6dec-57d1-9e42-910fb1324825
+			column: 'Store ID'
+
+	partition DIM_STORE = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, Database),
+				    T = Source{[Schema="dbo",Item="DIM_STORE"]}[Data],
+				    Base = Table.RemoveColumns(T, {"etl_run_id", "updated_run_id", "load_date"}, MissingField.Ignore)
+				in
+				    Base
+
+	annotation PBI_ResultType = Table
+

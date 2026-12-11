@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1235.13889297589,
+            "y": 412.80020935872949
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "dd23f759-5e58-5c80-bb15-95b9836285e8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.071951402995921,
+            "y": 175.72000532454774
+          },
+          "nodeIndex": "DIM_CHANNEL",
+          "nodeLineageTag": "8673a360-0462-5393-b983-95c89cff5759",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1001.13889297589,
+            "y": 570.70753687779916
+          },
+          "nodeIndex": "DIM_CUSTOMER",
+          "nodeLineageTag": "6efd585d-e104-5b55-80ff-3bc0204cfce4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 429.04184744472349,
+            "y": 775.60041871745943
+          },
+          "nodeIndex": "DIM_DATE",
+          "nodeLineageTag": "63256578-edda-5aeb-9a8e-5ac73022b516",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 475.78504574235103
+          },
+          "nodeIndex": "DIM_MARKETING",
+          "nodeLineageTag": "262b7d95-cc86-5034-82a9-1b1d4ae48f69",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 144.1307930956651,
+            "y": 870.41144734631382
+          },
+          "nodeIndex": "DIM_PAYMENT",
+          "nodeLineageTag": "b1bef5c2-9393-596e-ae21-7f826512e057",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 335.8779566770902,
+            "y": -50
+          },
+          "nodeIndex": "DIM_PRODUCT",
+          "nodeLineageTag": "f4a7a393-90ad-50f7-bea7-e1887d4b5cd6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 714.97410090593849,
+            "y": 624.139829028768
+          },
+          "nodeIndex": "DIM_PROMOTION",
+          "nodeLineageTag": "e54631a2-a0bf-5d90-8ca8-dc988c0f2ef9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.034529499135488,
+            "y": 679.66219151235248
+          },
+          "nodeIndex": "DIM_SHOPPING_MISSION",
+          "nodeLineageTag": "be8eadbc-3ab8-5493-b4b1-36963d7fdb53",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 622.23751471152184,
+            "y": -49.992105845521564
+          },
+          "nodeIndex": "DIM_STORE",
+          "nodeLineageTag": "3f01ecd8-ed5b-5224-a9b2-eb0caf35e075",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 916.06030252262713,
+            "y": 269.30908919135641
+          },
+          "nodeIndex": "DIM_TIME",
+          "nodeLineageTag": "17842470-467c-5975-8223-3bb013bd6667",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.1308380830734,
+            "y": 421.81996601230304
+          },
+          "nodeIndex": "FACT_SALES",
+          "nodeLineageTag": "aa63f69d-7cea-5883-8c71-1c32a03a4005",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 63.287087723234038,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

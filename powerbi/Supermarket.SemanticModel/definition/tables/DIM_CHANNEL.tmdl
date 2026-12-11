@@ -1,0 +1,63 @@
+/// DF08 – kênh bán; Online = Mobile App, Website, Home Delivery (BR15).
+table DIM_CHANNEL
+	lineageTag: 8673a360-0462-5393-b983-95c89cff5759
+
+	column channel_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d9e05c92-f150-5a12-a7c8-e6619e2655ff
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Channel'
+		dataType: string
+		lineageTag: 5f460d34-6e2c-525e-afb5-b841f2f0023c
+		summarizeBy: none
+		sourceColumn: sales_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_online
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 27d37834-93e1-5442-8698-f4d267df07ef
+		summarizeBy: none
+		sourceColumn: is_online
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Channel Group'
+		dataType: string
+		lineageTag: 1dcce2f2-e48c-5868-a1e5-5f72e3fb8194
+		summarizeBy: none
+		sourceColumn: channel_group
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Channel
+		lineageTag: 8ffd1760-dc53-5274-a9ca-a6cb7d5b5838
+
+		level 'Channel Group'
+			lineageTag: b59a9182-5b1e-50d7-a2ec-52dfe6cbec81
+			column: 'Channel Group'
+
+		level 'Sales Channel'
+			lineageTag: 5df44e3f-049c-532d-99dc-0abaff2eebae
+			column: 'Sales Channel'
+
+	partition DIM_CHANNEL = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, Database),
+				    T = Source{[Schema="dbo",Item="DIM_CHANNEL"]}[Data],
+				    Base = Table.RemoveColumns(T, {"etl_run_id", "updated_run_id", "load_date"}, MissingField.Ignore)
+				in
+				    Base
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,400 @@
+/// Toàn bộ KPI của Data Modeling Doc mục 2.5 (K01 – K32).
+table _Measures
+	lineageTag: dd23f759-5e58-5c80-bb15-95b9836285e8
+
+	/// K01 – Doanh thu = SUM(net_sales), chỉ giao dịch Completed (BR01, BR02).
+	measure 'Net Sales' = CALCULATE ( SUM ( FACT_SALES[net_sales] ), FACT_SALES[is_completed] = 1 )
+		formatString: \$#,0
+		displayFolder: 1. Sales
+		lineageTag: 8652b3ae-6ee7-586d-9bed-44181adaa01e
+
+	/// K02 – Lợi nhuận gộp = net_sales − COGS (BR03).
+	measure 'Gross Profit' = CALCULATE ( SUM ( FACT_SALES[gross_profit] ), FACT_SALES[is_completed] = 1 )
+		formatString: \$#,0
+		displayFolder: 1. Sales
+		lineageTag: d7cd1d30-13d0-569f-9253-c1271f2acad6
+
+	/// K03 – K02 / K01.
+	measure 'Profit Margin %' = DIVIDE ( [Gross Profit], [Net Sales] )
+		formatString: 0.00%
+		displayFolder: 1. Sales
+		lineageTag: 943879b6-95bd-5799-9a51-dc351c755544
+
+	/// K04 – Số đơn; 1 dòng Fact = 1 transaction_id (BR04).
+	measure Orders = CALCULATE ( COUNTROWS ( FACT_SALES ), FACT_SALES[is_completed] = 1 )
+		formatString: #,0
+		displayFolder: 1. Sales
+		lineageTag: 50727def-cc30-5bb6-8488-5206b9442e7f
+
+	/// K05 – Giá trị đơn trung bình = K01 / K04.
+	measure AOV = DIVIDE ( [Net Sales], [Orders] )
+		formatString: \$#,0.00
+		displayFolder: 1. Sales
+		lineageTag: b60a608f-c77a-5e80-a0b1-68fa7aa1e61e
+
+	/// K06 – Số đơn vị bán (đã sửa theo R05, BR05).
+	measure 'Units Sold' = CALCULATE ( SUM ( FACT_SALES[quantity_sold] ), FACT_SALES[is_completed] = 1 )
+		formatString: #,0
+		displayFolder: 1. Sales
+		lineageTag: 24b44442-bd6b-5fd1-a034-fa1c6c381e32
+
+	/// S6 – Số đơn vị mỗi đơn.
+	measure 'Units per Order' = DIVIDE ( [Units Sold], [Orders] )
+		formatString: #,0.0
+		displayFolder: 1. Sales
+		lineageTag: 1ff37a1c-1902-5ec3-ac38-a1c8f1bf009d
+
+	/// Doanh thu tháng trước; chỉ tính khi đang xem đúng một tháng.
+	measure 'Net Sales PM' = IF ( HASONEVALUE ( DIM_DATE[Year Month] ), CALCULATE ( [Net Sales], DATEADD ( DIM_DATE[Date], -1, MONTH ) ) )
+		formatString: \$#,0
+		displayFolder: 1. Sales
+		lineageTag: 4a6d2c1b-d908-52cc-83e5-fbd4dde1c8ac
+
+	/// K07 – Tăng trưởng so với tháng trước.
+	measure 'Sales MoM %' =
+			VAR pm = [Net Sales PM]
+			RETURN IF ( NOT ISBLANK ( pm ), DIVIDE ( [Net Sales] - pm, pm ) )
+		formatString: 0.00%
+		displayFolder: 1. Sales
+		lineageTag: e2f1ad61-3a90-57b9-8210-fc541bdb9235
+
+	/// Doanh thu cùng kỳ năm trước; chỉ tính khi đang xem đúng một năm (chỉ có cho 2024).
+	measure 'Net Sales PY' = IF ( HASONEVALUE ( DIM_DATE[Year] ), CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( DIM_DATE[Date] ) ) )
+		formatString: \$#,0
+		displayFolder: 1. Sales
+		lineageTag: 43d308c6-69b2-5042-a658-eedceef6e983
+
+	/// K07 – Tăng trưởng so với cùng kỳ năm trước.
+	measure 'Sales YoY %' =
+			VAR py = [Net Sales PY]
+			RETURN IF ( NOT ISBLANK ( py ), DIVIDE ( [Net Sales] - py, py ) )
+		formatString: 0.00%
+		displayFolder: 1. Sales
+		lineageTag: 0173a133-4706-5f35-9c21-42862fd3f991
+
+	/// K08 – Tỷ trọng doanh thu của nhóm trong phạm vi đang chọn.
+	measure 'Sales Contribution %' = DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], ALLSELECTED () ) )
+		formatString: 0.00%
+		displayFolder: 1. Sales
+		lineageTag: 7acdad27-0a40-5f04-a707-a9b9fd0460a7
+
+	/// K09 – SUM(discount_amount) / SUM(gross_sales).
+	measure 'Avg Discount %' =
+			DIVIDE (
+			    CALCULATE ( SUM ( FACT_SALES[discount_amount] ), FACT_SALES[is_completed] = 1 ),
+			    CALCULATE ( SUM ( FACT_SALES[gross_sales] ), FACT_SALES[is_completed] = 1 )
+			)
+		formatString: 0.00%
+		displayFolder: 2. Product & Pricing
+		lineageTag: f145c15d-ce7a-5c0d-81db-473852d023f5
+
+	/// K11 – Số sản phẩm có tổng lợi nhuận gộp âm trong kỳ (BR10).
+	measure 'Loss-making Products' = COUNTROWS ( FILTER ( VALUES ( DIM_PRODUCT[Product ID] ), [Gross Profit] < 0 ) )
+		formatString: #,0
+		displayFolder: 2. Product & Pricing
+		lineageTag: b74b9dad-c8d1-5607-bbf7-a037b53e39f4
+
+	/// P3 – Tổng lợi nhuận gộp (âm) của các sản phẩm lỗ.
+	measure 'Loss-making Products Profit' = SUMX ( FILTER ( VALUES ( DIM_PRODUCT[Product ID] ), [Gross Profit] < 0 ), [Gross Profit] )
+		formatString: \$#,0
+		displayFolder: 2. Product & Pricing
+		lineageTag: e68dae35-3e5c-5fb4-b87f-80250e5fff38
+
+	/// P3 – Doanh thu của sản phẩm kém hiệu quả (trống nếu sản phẩm có lãi).
+	measure 'Loss Product Sales' = IF ( HASONEVALUE ( DIM_PRODUCT[Product ID] ) && [Gross Profit] < 0, [Net Sales] )
+		formatString: \$#,0
+		displayFolder: 2. Product & Pricing
+		lineageTag: cfe078b0-d30b-53d8-ba65-04ff19410bdb
+
+	/// P3 – Lợi nhuận gộp (âm) của sản phẩm kém hiệu quả.
+	measure 'Loss Product Profit' = IF ( HASONEVALUE ( DIM_PRODUCT[Product ID] ) && [Gross Profit] < 0, [Gross Profit] )
+		formatString: \$#,0
+		displayFolder: 2. Product & Pricing
+		lineageTag: 5262ea69-fd0b-540e-b088-d09b9d1eb42a
+
+	/// K13 – Doanh thu của 20% sản phẩm bán tốt nhất / tổng doanh thu.
+	measure 'Pareto Top 20% Share %' =
+			VAR p =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( DIM_PRODUCT[Product ID] ), "@s", [Net Sales] ),
+			        NOT ISBLANK ( [@s] )
+			    )
+			VAR n = INT ( COUNTROWS ( p ) * 0.2 )
+			RETURN DIVIDE ( SUMX ( TOPN ( n, p, [@s], DESC ), [@s] ), [Net Sales] )
+		formatString: 0.00%
+		displayFolder: 2. Product & Pricing
+		lineageTag: 225abf2e-2dc3-5c30-8e30-921253d3748e
+
+	/// K14 – K01 / K06.
+	measure 'Avg Selling Price' = DIVIDE ( [Net Sales], [Units Sold] )
+		formatString: \$#,0.00
+		displayFolder: 2. Product & Pricing
+		lineageTag: 35a00dd3-3f34-5fab-8e7b-d5c0d91236f8
+
+	/// K17 – Doanh thu sản phẩm chiết khấu ≥ 30% / K01 (BR08).
+	measure 'High Discount Sales Share %' = DIVIDE ( CALCULATE ( [Net Sales], DIM_PRODUCT[is_high_discount] = 1 ), [Net Sales] )
+		formatString: 0.00%
+		displayFolder: 2. Product & Pricing
+		lineageTag: c732c825-b65c-550b-9314-6a2030d97829
+
+	/// O3 – Lợi nhuận gộp từ sản phẩm chiết khấu ≥ 30%.
+	measure 'High Discount Gross Profit' = CALCULATE ( [Gross Profit], DIM_PRODUCT[is_high_discount] = 1 )
+		formatString: \$#,0
+		displayFolder: 2. Product & Pricing
+		lineageTag: 314e886e-f83e-5bb9-a119-048f2ace82fc
+
+	/// K12 – Hạng sản phẩm theo doanh thu trong phạm vi đang chọn.
+	measure 'Product Rank by Sales' =
+			IF (
+			    HASONEVALUE ( DIM_PRODUCT[Product Name] ) && NOT ISBLANK ( [Net Sales] ),
+			    RANKX ( ALLSELECTED ( DIM_PRODUCT[Product Name] ), [Net Sales], , DESC )
+			)
+		formatString: #,0
+		displayFolder: 2. Product & Pricing
+		lineageTag: fb39b9d6-3cd1-53d3-b36f-2eff81f9b947
+
+	/// K15 – Số giao dịch lỗ (gross_profit < 0, BR09).
+	measure 'Loss Orders' = CALCULATE ( [Orders], FACT_SALES[is_loss_making] = 1 )
+		formatString: #,0
+		displayFolder: 3. Operations
+		lineageTag: b5021cb0-a584-516b-8be7-931ae56730db
+
+	/// K16 – K15 / K04.
+	measure 'Loss Rate %' = DIVIDE ( [Loss Orders] + 0, [Orders] )
+		formatString: 0.00%
+		displayFolder: 3. Operations
+		lineageTag: 6aca9095-efba-5ae7-adcb-849af73b6123
+
+	/// O2 – Tổng lợi nhuận gộp (âm) của giao dịch lỗ.
+	measure 'Loss Amount' = CALCULATE ( [Gross Profit], FACT_SALES[is_loss_making] = 1 )
+		formatString: \$#,0
+		displayFolder: 3. Operations
+		lineageTag: 52467be3-70d3-5c4e-bb2e-e7f680ba48d5
+
+	/// K19 – Giao dịch có trả hàng / K04 (BR17).
+	measure 'Return Rate %' = DIVIDE ( CALCULATE ( [Orders], FACT_SALES[return_flag] = 1 ) + 0, [Orders] )
+		formatString: 0.00%
+		displayFolder: 3. Operations
+		lineageTag: 48adbf70-95ef-5037-8a5f-39d695648f3d
+
+	/// K20 – Giao dịch có khiếu nại / K04 (BR17).
+	measure 'Complaint Rate %' = DIVIDE ( CALCULATE ( [Orders], FACT_SALES[complaint_flag] = 1 ) + 0, [Orders] )
+		formatString: 0.00%
+		displayFolder: 3. Operations
+		lineageTag: d6935488-6b53-5dda-a902-5a56a7a55863
+
+	/// K21 – Thời gian chờ thanh toán trung bình (phút).
+	measure 'Avg Checkout Wait (min)' = CALCULATE ( AVERAGE ( FACT_SALES[checkout_wait_minutes] ), FACT_SALES[is_completed] = 1 )
+		formatString: #,0.00
+		displayFolder: 3. Operations
+		lineageTag: 168208d4-6a54-5d27-8454-2b78e7784c7e
+
+	/// Số giao dịch mọi trạng thái thanh toán (mẫu số của K22).
+	measure 'All Transactions' = COUNTROWS ( FACT_SALES )
+		formatString: #,0
+		displayFolder: 3. Operations
+		lineageTag: 76f57d1c-721b-57ec-aadf-cfa8f7b5e718
+
+	/// K22 – Giao dịch Failed hoặc Pending / mọi giao dịch.
+	measure 'Payment Failure Rate %' = DIVIDE ( CALCULATE ( COUNTROWS ( FACT_SALES ), FACT_SALES[is_completed] = 0 ) + 0, [All Transactions] )
+		formatString: 0.00%
+		displayFolder: 3. Operations
+		lineageTag: 81f5a845-ceb9-54e9-9445-14236486aaf8
+
+	/// BR14 – Doanh thu tháng trung bình của chính cửa hàng (toàn bộ 24 tháng).
+	measure 'Store Avg Monthly Sales' =
+			IF (
+			    HASONEVALUE ( DIM_STORE[Store ID] ),
+			    CALCULATE ( AVERAGEX ( VALUES ( DIM_DATE[Year Month] ), [Net Sales] ), REMOVEFILTERS ( DIM_DATE ) )
+			)
+		formatString: \$#,0
+		displayFolder: 3. Operations
+		lineageTag: 9c4ca8a5-c2ea-58dc-8cfe-38563faffbbd
+
+	/// BR14 – Doanh thu cửa hàng – tháng / doanh thu tháng trung bình của cửa hàng.
+	measure 'Sales vs Store Avg %' =
+			IF (
+			    HASONEVALUE ( DIM_STORE[Store ID] ) && HASONEVALUE ( DIM_DATE[Year Month] ),
+			    DIVIDE ( [Net Sales], [Store Avg Monthly Sales] )
+			)
+		formatString: 0.00%
+		displayFolder: 3. Operations
+		lineageTag: 22aff3cd-af37-5500-bdc7-28d0f9cf7912
+
+	/// K18 / BR14 – Đỏ: < 50%; Vàng: < 70% doanh thu tháng trung bình của cửa hàng.
+	measure 'Alert Level' =
+			VAR r = [Sales vs Store Avg %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( r ), BLANK (), r < 0.5, "Đỏ", r < 0.7, "Vàng" )
+		displayFolder: 3. Operations
+		lineageTag: fe587bc8-4c28-520e-adb0-90ab5fd3feba
+
+	/// Doanh thu của cửa hàng – tháng bị cảnh báo (trống nếu bình thường).
+	measure 'Alert Net Sales' = IF ( NOT ISBLANK ( [Alert Level] ), [Net Sales] )
+		formatString: \$#,0
+		displayFolder: 3. Operations
+		lineageTag: 3b20f913-3049-510a-9747-c87447210449
+
+	/// Doanh thu tháng trung bình của cửa hàng bị cảnh báo.
+	measure 'Alert Store Avg' = IF ( NOT ISBLANK ( [Alert Level] ), [Store Avg Monthly Sales] )
+		formatString: \$#,0
+		displayFolder: 3. Operations
+		lineageTag: cdc08814-18d8-5392-9a21-dee8aa49cfd2
+
+	/// Tỷ lệ so với mức bình thường của cửa hàng – tháng bị cảnh báo.
+	measure 'Alert Ratio %' = IF ( NOT ISBLANK ( [Alert Level] ), [Sales vs Store Avg %] )
+		formatString: 0.00%
+		displayFolder: 3. Operations
+		lineageTag: 633ac717-1e98-56d2-8486-21b1ef105daa
+
+	/// K18 – Số cửa hàng – tháng mức Đỏ (< 50%).
+	measure 'Red Alerts' =
+			COUNTROWS (
+			    FILTER (
+			        CROSSJOIN ( VALUES ( DIM_STORE[Store ID] ), VALUES ( DIM_DATE[Year Month] ) ),
+			        [Sales vs Store Avg %] < 0.5 && NOT ISBLANK ( [Sales vs Store Avg %] )
+			    )
+			) + 0
+		formatString: #,0
+		displayFolder: 3. Operations
+		lineageTag: 6a9f5b00-bf20-5fb5-862c-d83af9cd5626
+
+	/// K18 – Số cửa hàng – tháng mức Vàng (< 70%, gồm cả mức Đỏ).
+	measure 'Yellow Alerts' =
+			COUNTROWS (
+			    FILTER (
+			        CROSSJOIN ( VALUES ( DIM_STORE[Store ID] ), VALUES ( DIM_DATE[Year Month] ) ),
+			        [Sales vs Store Avg %] < 0.7 && NOT ISBLANK ( [Sales vs Store Avg %] )
+			    )
+			) + 0
+		formatString: #,0
+		displayFolder: 3. Operations
+		lineageTag: 89052052-c9af-55c4-9c17-d91adf5017ca
+
+	/// K23 – Số khách có giao dịch Completed trong kỳ (đếm customer_id, không đếm phiên bản SCD2).
+	measure 'Active Customers' = CALCULATE ( DISTINCTCOUNT ( FACT_SALES[customer_id] ), FACT_SALES[is_completed] = 1 )
+		formatString: #,0
+		displayFolder: 4. Customer
+		lineageTag: f56f4ded-6117-59a4-b593-f779234ff5ce
+
+	/// Số khách có ≥ 2 giao dịch Completed trong kỳ (BR11).
+	measure 'Repeat Customers' = CALCULATE ( COUNTROWS ( FILTER ( VALUES ( FACT_SALES[customer_id] ), [Orders] >= 2 ) ), FACT_SALES[is_completed] = 1 )
+		formatString: #,0
+		displayFolder: 4. Customer
+		lineageTag: d61fb6ef-7cb8-54f1-9427-c9c856de377a
+
+	/// K24 – Khách mua lặp lại / K23.
+	measure 'Repeat Customer Rate %' = DIVIDE ( [Repeat Customers], [Active Customers] )
+		formatString: 0.00%
+		displayFolder: 4. Customer
+		lineageTag: 3596e778-d750-5bd4-8a71-9dd1c8838774
+
+	/// K25 – K04 / K23.
+	measure 'Purchase Frequency' = DIVIDE ( [Orders], [Active Customers] )
+		formatString: #,0.00
+		displayFolder: 4. Customer
+		lineageTag: 98eb9d94-8b14-574b-8cf4-2a182661a629
+
+	/// K26 – K01 / K23.
+	measure 'Sales per Customer' = DIVIDE ( [Net Sales], [Active Customers] )
+		formatString: \$#,0.00
+		displayFolder: 4. Customer
+		lineageTag: 36691313-b1b9-5b80-a7e8-7736eab87253
+
+	/// K27 – Trung vị số ngày từ lần mua gần nhất đến 31/12/2024 (BR12).
+	measure 'Median Recency (days)' =
+			VAR ref = DATE ( 2024, 12, 31 )
+			VAR c =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( FACT_SALES[customer_id] ), "@last", CALCULATE ( MAX ( FACT_SALES[date_key] ) ) ),
+			        FACT_SALES[is_completed] = 1
+			    )
+			RETURN
+			    MEDIANX (
+			        c,
+			        DATEDIFF ( DATE ( INT ( [@last] / 10000 ), MOD ( INT ( [@last] / 100 ), 100 ), MOD ( [@last], 100 ) ), ref, DAY )
+			    )
+		formatString: #,0
+		displayFolder: 4. Customer
+		lineageTag: 887c97a9-f0fb-595f-aa66-564f52cf5efc
+
+	/// K28 – Doanh thu của 10% khách chi tiêu cao nhất / K01.
+	measure 'Top 10% Customer Share %' =
+			VAR c =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( FACT_SALES[customer_id] ), "@s", [Net Sales] ),
+			        FACT_SALES[is_completed] = 1
+			    )
+			VAR n = INT ( COUNTROWS ( c ) * 0.1 )
+			RETURN DIVIDE ( SUMX ( TOPN ( n, c, [@s], DESC ), [@s] ), [Net Sales] )
+		formatString: 0.00%
+		displayFolder: 4. Customer
+		lineageTag: 1f3d4732-27b8-53ba-bd91-fcb575e1fc76
+
+	/// C3 – Số khách năm 2023 quay lại mua trong năm 2024.
+	measure 'Customers 2023 & 2024' =
+			VAR c23 = CALCULATETABLE ( VALUES ( FACT_SALES[customer_id] ), FACT_SALES[is_completed] = 1, REMOVEFILTERS ( DIM_DATE ), DIM_DATE[Year] = 2023 )
+			VAR c24 = CALCULATETABLE ( VALUES ( FACT_SALES[customer_id] ), FACT_SALES[is_completed] = 1, REMOVEFILTERS ( DIM_DATE ), DIM_DATE[Year] = 2024 )
+			RETURN COUNTROWS ( INTERSECT ( c23, c24 ) )
+		formatString: #,0
+		displayFolder: 4. Customer
+		lineageTag: 11ac974c-e16f-5b91-b64b-857988c6797a
+
+	/// BR19 – Khách có giao dịch đầu tiên trong năm 2024.
+	measure 'New Customers 2024' =
+			VAR c23 = CALCULATETABLE ( VALUES ( FACT_SALES[customer_id] ), FACT_SALES[is_completed] = 1, REMOVEFILTERS ( DIM_DATE ), DIM_DATE[Year] = 2023 )
+			VAR c24 = CALCULATETABLE ( VALUES ( FACT_SALES[customer_id] ), FACT_SALES[is_completed] = 1, REMOVEFILTERS ( DIM_DATE ), DIM_DATE[Year] = 2024 )
+			RETURN COUNTROWS ( EXCEPT ( c24, c23 ) )
+		formatString: #,0
+		displayFolder: 4. Customer
+		lineageTag: 6ffea1a2-37d5-5257-8e19-f0b4f2b75d70
+
+	/// K29 – Giao dịch có khuyến mãi / K04 (BR16).
+	measure 'Promotion Usage Rate %' = DIVIDE ( CALCULATE ( [Orders], DIM_PROMOTION[promotion_active] = 1 ), [Orders] )
+		formatString: 0.00%
+		displayFolder: 4. Customer
+		lineageTag: 85137779-1d42-570c-90bd-f42c76b05357
+
+	/// K30 – Giao dịch dùng coupon / K04 (BR16).
+	measure 'Coupon Usage Rate %' = DIVIDE ( CALCULATE ( [Orders], DIM_PROMOTION[coupon_used] = 1 ), [Orders] )
+		formatString: 0.00%
+		displayFolder: 4. Customer
+		lineageTag: 930dde76-18a7-5a4d-b69b-57e4db2be368
+
+	/// K31 – Doanh thu kênh online / K01 (BR15).
+	measure 'Online Share %' = DIVIDE ( CALCULATE ( [Net Sales], DIM_CHANNEL[is_online] = 1 ), [Net Sales] )
+		formatString: 0.00%
+		displayFolder: 4. Customer
+		lineageTag: 2eab9d31-4a96-5694-ac88-801b78a362d1
+
+	/// K32 – Doanh thu của khách là hội viên / K01.
+	measure 'Member Sales Share %' = DIVIDE ( CALCULATE ( [Net Sales], DIM_CUSTOMER[loyalty_program_member] = 1 ), [Net Sales] )
+		formatString: 0.00%
+		displayFolder: 4. Customer
+		lineageTag: bad881ee-0bd8-5603-8606-c114a06edbd9
+
+	/// C9 – Số đơn của hội viên / K04.
+	measure 'Member Order Share %' = DIVIDE ( CALCULATE ( [Orders], DIM_CUSTOMER[loyalty_program_member] = 1 ), [Orders] )
+		formatString: 0.00%
+		displayFolder: 4. Customer
+		lineageTag: c1f9ff97-0121-5712-aa2b-3ae437524cfe
+
+	column Dummy
+		dataType: string
+		isHidden
+		lineageTag: 5a42068d-61aa-5de7-a759-420ec95e72dc
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

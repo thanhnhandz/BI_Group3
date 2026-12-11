@@ -1,0 +1,261 @@
+/// DF07 – SCD2 (giá vốn, giá, chiết khấu, trạng thái) + SCD1 (mô tả, phân cấp).
+table DIM_PRODUCT
+	lineageTag: f4a7a393-90ad-50f7-bea7-e1887d4b5cd6
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 06168094-d64b-563d-9c2e-a1aadbfe07e2
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 8a83296d-e2df-5603-bcb4-0d7760288046
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9e84b2e1-b291-53ed-9a9c-b2736fec1fd5
+		summarizeBy: none
+		sourceColumn: effective_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Expiry Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 66d524cb-13b1-5908-b4c2-5919fab3244e
+		summarizeBy: none
+		sourceColumn: expiry_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Is Current'
+		dataType: int64
+		formatString: 0
+		lineageTag: 99b25acd-5ada-5f3f-9808-6a29d2169613
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: fc905b13-a4f4-5d92-a7e1-792d8cf91e87
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 04aa5a8b-89dc-5278-96be-7fa550298c5e
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Brand Type'
+		dataType: string
+		lineageTag: 3eeee036-d5a3-5ea1-a5dc-d05aefca09f3
+		summarizeBy: none
+		sourceColumn: brand_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Type'
+		dataType: string
+		lineageTag: 23aaf9f3-9a57-559f-a6b4-fa6b8b1718d3
+		summarizeBy: none
+		sourceColumn: product_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Segment'
+		dataType: string
+		lineageTag: c9d9a4c1-e7bb-5bd1-a450-5625e08a668a
+		summarizeBy: none
+		sourceColumn: product_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country of Origin'
+		dataType: string
+		lineageTag: a95cd2c3-a48e-5f41-8cb9-d90f382f6d8e
+		summarizeBy: none
+		sourceColumn: country_of_origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 34dc993f-09ce-54c8-8656-a243a8d91ab2
+		summarizeBy: none
+		sourceColumn: product_department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 09ce40de-8565-5645-b347-ad9bda44411c
+		summarizeBy: none
+		sourceColumn: product_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 4b5bc561-9127-51cd-8b1f-4aec25f9a8ac
+		summarizeBy: none
+		sourceColumn: product_subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Cost'
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 704d15c8-bff3-5fc7-b200-f26288fcb99c
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Regular Price'
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 833f7c28-3673-5717-896f-8494ba28a607
+		summarizeBy: none
+		sourceColumn: regular_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount %'
+		dataType: double
+		formatString: 0
+		lineageTag: d072a5d8-8a4c-5cc9-b09b-a74adb8a581a
+		summarizeBy: none
+		sourceColumn: discount_percent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Status'
+		dataType: string
+		lineageTag: e4c8ccd4-7836-534c-a65a-dacd71c0fba4
+		summarizeBy: none
+		sourceColumn: product_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: e7a6c33d-ea9a-5ead-b9b8-77ab11b0cf19
+		summarizeBy: none
+		sourceColumn: discount_band
+		sortByColumn: discount_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8dda70f8-1bab-5d69-a354-99f6a5e938c2
+		summarizeBy: none
+		sourceColumn: discount_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_high_discount
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 35265ce6-4e03-5af8-803c-0f87d886de90
+		summarizeBy: none
+		sourceColumn: is_high_discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Gap vs Competitor'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ec24e1be-905b-50fd-845e-cbc496e4abf2
+		summarizeBy: none
+		sourceColumn: price_gap_vs_competitor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Gap Band'
+		dataType: string
+		lineageTag: 34093dd7-93bd-5dea-9e5c-9867458e89b2
+		summarizeBy: none
+		sourceColumn: price_gap_band
+		sortByColumn: price_gap_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_gap_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2d8d03a4-8f50-5b7d-91d2-630bbe8e6b89
+		summarizeBy: none
+		sourceColumn: price_gap_order
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Product Hierarchy'
+		lineageTag: 1eb8cc21-9e77-52c6-9200-d622fd2f95d6
+
+		level Department
+			lineageTag: a465a43e-4297-5ce4-9fbf-ac3394dbef58
+			column: Department
+
+		level Category
+			lineageTag: 9ddb269a-49e1-50bc-9f5a-f1c72f702ad3
+			column: Category
+
+		level Subcategory
+			lineageTag: 131c38b1-4584-5422-a44e-0dfab7c38de6
+			column: Subcategory
+
+		level Product
+			lineageTag: 30a79913-a70e-5e4d-94b1-20a89eb6b59f
+			column: 'Product Name'
+
+	hierarchy Discount
+		lineageTag: 50ab07a1-ece7-5a56-a5ae-1022e23387f9
+
+		level 'Discount Band'
+			lineageTag: ceaa3755-0ac4-5a7d-b57f-6a4a0a2bdd6b
+			column: 'Discount Band'
+
+		level 'Discount %'
+			lineageTag: e3ad55c6-2883-58e7-8d20-15732b0a812a
+			column: 'Discount %'
+
+	partition DIM_PRODUCT = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, Database),
+				    T = Source{[Schema="dbo",Item="DIM_PRODUCT"]}[Data],
+				    Base = Table.RemoveColumns(T, {"etl_run_id", "updated_run_id", "load_date"}, MissingField.Ignore),
+				    B = Table.AddColumn(Base, "discount_band_order", each if [discount_band] = "0%" then 1 else if [discount_band] = "5-10%" then 2 else if [discount_band] = "15-20%" then 3 else if [discount_band] = "25-30%" then 4 else if [discount_band] = "40-50%" then 5 else 9, Int64.Type),
+				    G = Table.AddColumn(B, "price_gap_order", each if [price_gap_band] = "Rẻ hơn đối thủ" then 1 else if [price_gap_band] = "Tương đương" then 2 else if [price_gap_band] = "Đắt hơn đối thủ" then 3 else 9, Int64.Type)
+				in
+				    G
+
+	annotation PBI_ResultType = Table
+

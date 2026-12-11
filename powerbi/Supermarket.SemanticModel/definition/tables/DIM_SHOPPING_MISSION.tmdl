@@ -1,0 +1,34 @@
+/// DF12 – mục đích mua sắm.
+table DIM_SHOPPING_MISSION
+	lineageTag: be8eadbc-3ab8-5493-b4b1-36963d7fdb53
+
+	column mission_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6e622f1-e939-5127-b114-7b1c81890ba8
+		summarizeBy: none
+		sourceColumn: mission_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shopping Mission'
+		dataType: string
+		lineageTag: dc3a5ebf-2f64-5413-9ad6-4926864820d8
+		summarizeBy: none
+		sourceColumn: shopping_mission
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_SHOPPING_MISSION = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, Database),
+				    T = Source{[Schema="dbo",Item="DIM_SHOPPING_MISSION"]}[Data],
+				    Base = Table.RemoveColumns(T, {"etl_run_id", "updated_run_id", "load_date"}, MissingField.Ignore)
+				in
+				    Base
+
+	annotation PBI_ResultType = Table
+

@@ -16,6 +16,7 @@ CSV ──Mage.ai──▶ Supermarket_Stage.stg_sales ──dbt──▶ Superm
 |---|---|---|
 | 1 | Data Modeling + Source → Staging | ✅ |
 | 2 | Staging → DDS + metadata ETL & audit | ✅ |
+| 3 | Power BI: semantic model (52 measure) + 3 dashboard + trang khách hàng | ✅ |
 
 ## Cấu trúc thư mục
 
@@ -31,6 +32,8 @@ CSV ──Mage.ai──▶ Supermarket_Stage.stg_sales ──dbt──▶ Superm
 | `mage_supermarket/` | Project Mage.ai: pipeline `source_to_stage`, `stage_to_dds` |
 | `dbt_supermarket/` | Project dbt: làm sạch R01 – R13, 10 bảng chiều, FACT_SALES, snapshot SCD2, test |
 | `scripts/01_kiem_chung_doc.py` | Kiểm chứng 263 con số trong doc trực tiếp trên CSV |
+| `powerbi/Supermarket.pbip` | Project Power BI (PBIP): semantic model TMDL + báo cáo PBIR, đọc `Supermarket_DDS` |
+| `scripts/02_build_powerbi.py` | Sinh lại toàn bộ `powerbi/` (ghi đè mọi chỉnh sửa làm trong Power BI Desktop) |
 
 ## Cài đặt (một lần)
 
@@ -108,6 +111,25 @@ Nguyên tắc chính:
 - Bảng chiều nạp kiểu UPSERT, khóa đại diện **giữ nguyên** qua các lần chạy; thành viên Unknown có khóa −1.
 - FACT_SALES **chỉ thêm** `transaction_id` chưa có → chạy lại không nhân đôi (có UNIQUE index).
 - Mọi dòng bị loại / sửa được ghi kèm `rule_id` (→ `meta.dq_rule`) và `etl_run_id` (→ `meta.etl_run_log`).
+
+## Power BI (`powerbi/`)
+
+Mở `powerbi/Supermarket.pbip` bằng Power BI Desktop → **Refresh** (lần đầu chọn *Windows – Use my current
+credentials*). Server mặc định `localhost`; đổi ở *Transform data → Edit parameters* (`SqlServer`, `Database`).
+Muốn có file .pbix: *File → Save as*.
+
+| Trang | Câu hỏi / KPI (doc mục 2.2 – 2.5) | Nội dung chính |
+|---|---|---|
+| Dashboard 1 – Hiệu quả bán hàng | S1 – S6 · K01 – K08 | Xu hướng tháng, ma trận Năm › Tháng với MoM / YoY, khu vực, ngành hàng, thứ, kênh |
+| Dashboard 2 – Sản phẩm, giá và chiết khấu | P1 – P6 · K09 – K14 | Pareto, cơ cấu danh mục, biên LN, nhóm chiết khấu, xếp hạng và danh sách sản phẩm kém hiệu quả |
+| Dashboard 3 – Rủi ro vận hành | O1 – O5 · K15 – K22 | Bảng cảnh báo BR14 (chọn dòng để lọc các biểu đồ khác), giao dịch lỗ, trả hàng, khiếu nại, thanh toán lỗi |
+| Phân tích khách hàng | C1 – C11 · K23 – K32 | Khách hoạt động, mua lặp lại, top 10%, khách quay lại 2023 → 2024, phân khúc, nhóm tuổi, buổi, mục đích mua |
+
+Semantic model: 11 bảng (Star Schema, quan hệ 1 – nhiều một chiều), bảng `_Measures` chia thư mục theo nhóm KPI;
+mô tả mỗi measure ghi mã KPI / quy tắc nghiệp vụ. Measure tự lọc giao dịch Completed (BR01), trừ K22.
+Đã đối chiếu bằng DAX: mọi KPI tổng khớp số trong `ket_qua_kiem_chung.md` (vd. doanh thu 9.482.650,06;
+AOV 83,23; Pareto 50,6%; 318 sản phẩm lỗ; cảnh báo Đỏ / Vàng 146 / 817; 73.561 khách; YoY 2024 −0,17%).
+O6 (tồn kho) và O7, C4 – phân cụm (bảng AI `ai_anomaly`, `ai_customer_segment`) chưa có vì phần AI chưa triển khai.
 
 ## Kiểm chứng số liệu trong doc
 
